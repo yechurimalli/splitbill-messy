@@ -11,7 +11,10 @@ def _shares(amount, participants):
     total_paise = _paise(amount)
     if total_paise % 100 == 0:
         base_rupees, remainder = divmod(total_paise // 100, len(participants))
-        return [base_rupees * 100 + (100 if index < remainder else 0) for index in range(len(participants))]
+        return [
+            base_rupees * 100 + (100 if index < remainder else 0)
+            for index in range(len(participants))
+        ]
     base_paise, remainder = divmod(total_paise, len(participants))
     return [base_paise + (1 if index < remainder else 0) for index in range(len(participants))]
 

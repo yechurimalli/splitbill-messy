@@ -23,7 +23,9 @@ def _check_expense(payload, members):
     if not is_valid_amount(raw_amount):
         raise ValueError("amount")
     amount = raw_amount
-    description = payload.get("description") or ""
+    description = payload.get("description")
+    if description is None:
+        description = ""
     if not isinstance(description, str):
         raise ValueError("description")
     chosen = payload.get("participants")
