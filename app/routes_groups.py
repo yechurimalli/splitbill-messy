@@ -17,14 +17,14 @@ def _require_name(payload):
     people = payload.get("participants")
     if not isinstance(people, list) or len(people) == 0:
         raise ValueError("participants")
-    cleaned = []
+    participants = []
     for person in people:
         if not isinstance(person, str) or not person.strip():
             raise ValueError("participant")
-        if person.strip() in cleaned:
+        if person in participants:
             raise ValueError("duplicate")
-        cleaned.append(person.strip())
-    return name.strip(), cleaned
+        participants.append(person)
+    return name, participants
 
 
 @router.post("/groups")
